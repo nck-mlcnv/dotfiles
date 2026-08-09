@@ -4,6 +4,8 @@ SAVEHIST=10000
 setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
 setopt AUTO_CD CORRECT
 
+export PATH='/home/nick/.local/bin':$PATH
+
 bindkey -e                              # Emacs-Keymap (Ctrl+A, Ctrl+E, ...)
 
 bindkey "^[[3~"   delete-char           # Entf
