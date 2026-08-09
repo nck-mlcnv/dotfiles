@@ -38,5 +38,7 @@ alias pacclean='sudo paccache -r && pacman -Qdtq | sudo pacman -Rns -'
 
 eval "$(starship init zsh)"
 
+ZSH_AUTOSUGGEST_STRATEGY=completion
+
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
