@@ -6,7 +6,7 @@ success_symbol = "[>](bold white)"
 error_symbol = "[>](bold red)"
 
 [directory]
-style = "bold white"
+style = "bold bright-white"
 truncation_length = 3
 
 [git_branch]

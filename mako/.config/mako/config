@@ -1,7 +1,5 @@
 font=JetBrainsMono Nerd Font 12
-background-color=#1c1c1c
-text-color=#e6e6e6
-border-color=#aaaaaa
+include=~/.config/mako/colors-wallust
 border-size=2
 border-radius=6
 default-timeout=5000

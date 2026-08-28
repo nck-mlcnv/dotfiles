@@ -1,0 +1,8 @@
+@define-color bg {{background}};
+@define-color fg {{foreground}};
+@define-color line {{color4}};
+@define-color faint {{color5}};
+@define-color dim {{color7}};
+@define-color error {{color1}};
+@define-color success {{color2}};
+@define-color warning {{color3}};

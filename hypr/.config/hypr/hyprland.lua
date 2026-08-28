@@ -56,6 +56,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("hyprpaper")
   hl.exec_cmd("hypridle")
   hl.exec_cmd("nm-applet --indicator")
+  hl.exec_cmd("blueman-applet")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
 end)
 
@@ -84,7 +85,7 @@ hl.config({
             active_border   = "rgba(aaaaaaee)",
             inactive_border = "rgba(444444aa)",
         },
-        resize_on_border = true,
+        resize_on_border = false,
         allow_tearing = false,
         layout = "dwindle",
     },
@@ -228,8 +229,6 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
 
 -- Requires playerctl
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
@@ -285,5 +284,18 @@ hl.window_rule({
     match = { class = "hyprland-run" },
 
     move  = "20 monitor_h-120",
+    float = true,
+})
+
+-- Float the audio/bluetooth control applets instead of tiling them
+hl.window_rule({
+    name  = "float-pavucontrol",
+    match = { class = "^org.pulseaudio.pavucontrol$" },
+    float = true,
+})
+
+hl.window_rule({
+    name  = "float-blueman-manager",
+    match = { class = "^blueman-manager$" },
     float = true,
 })

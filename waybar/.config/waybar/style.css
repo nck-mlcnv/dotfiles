@@ -1,25 +1,38 @@
+@import "colors-wallust.css";
+
 * {
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 13px;
-    font-weight: bold;
+    font-family: "Noto Sans", "JetBrainsMono Nerd Font Mono";
+    font-size: 14px;
+    font-weight: 500;
     border: none;
     border-radius: 0;
     min-height: 0;
 }
 window#waybar {
-    background: rgba(28, 28, 28, 0.92);
-    color: #e6e6e6;
+    background: alpha(@bg, 0.92);
+    color: @fg;
 }
 #workspaces button {
     padding: 0 8px;
-    color: #777777;
+    color: @faint;
     background: transparent;
+    border-bottom: 1px solid transparent;
+}
+#workspaces button:hover {
+    color: @dim;
 }
 #workspaces button.active {
-    color: #e6e6e6;
-    border-bottom: 2px solid #aaaaaa;
+    color: @fg;
+    border-bottom: 1px solid @fg;
 }
-#clock, #network, #pulseaudio, #tray {
+#clock, #cpu, #memory, #disk, #temperature, #pulseaudio, #tray {
     padding: 0 10px;
-    color: #cccccc;
+    color: @dim;
+}
+#cpu, #memory, #disk, #temperature, #pulseaudio {
+    border-right: 1px solid @line;
+}
+#temperature.critical {
+    color: @error;
+    font-weight: 700;
 }
