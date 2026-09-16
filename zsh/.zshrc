@@ -5,6 +5,7 @@ setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
 setopt AUTO_CD CORRECT
 
 export PATH='/home/nick/.local/bin':$PATH
+[[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
 bindkey -e                              # Emacs-Keymap (Ctrl+A, Ctrl+E, ...)
 
@@ -28,22 +29,30 @@ autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
+try_source() {
+	for f in "$@"; do
+		[[ -f "$f" ]] && source "$f" && return
+	done
+}
+
 # fzf-Integration
-source /usr/share/fzf/key-bindings.zsh
-source /usr/share/fzf/completion.zsh
+try_source /usr/share/fzf/key-bindings.zsh /usr/share/doc/fzf/examples/key-bindings.zsh
+try_source /usr/share/fzf/completion.zsh /usr/share/doc/fzf/examples/completion.zsh
 
 alias ls='ls --color=auto --group-directories-first'
 alias ll='ls -lah'
-alias vim='nvim'
-alias lg='lazygit'
-alias pacclean='sudo paccache -r && pacman -Qdtq | sudo pacman -Rns -'
+command -v nvim >/dev/null && alias vim='nvim'
+command -v lazygit >/dev/null && alias lg='lazygit'
+command -v pacman >/dev/null && alias pacclean='sudo paccache -r && pacman -Qdtq | sudo pacman -Rns -'
 
-eval "$(starship init zsh)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
 
 ZSH_AUTOSUGGEST_STRATEGY=completion
 
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+try_source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh \
+	/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[arg0]='fg=15,bold'
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+try_source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+	/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
