@@ -9,7 +9,7 @@ mako.template = "mako-colors"
 mako.target = "~/.config/mako/colors-wallust"
 
 tmux.template = "tmux-colors.conf"
-tmux.target = "~/.cache/wallust/tmux-colors.conf"
+tmux.target = "~/.config/wallust/tmux-colors.conf"
 
 [hooks]
 waybar = "pkill -SIGUSR2 waybar || true"
