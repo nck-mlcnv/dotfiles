@@ -1,0 +1,152 @@
+#!/usr/bin/env bash
+# Installs the packages these dotfiles assume are present, then stows them.
+# Written for Arch (pacman) and Debian/Ubuntu (apt).
+#
+# Usage:
+#   ./install.sh              auto-detect profile (minimal under WSL, full otherwise)
+#   ./install.sh --minimal    shell-only: zsh, tmux, starship, wallust (no desktop apps)
+#   ./install.sh --full       everything, including the Hyprland desktop stack
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+# Packages that make sense with no desktop/compositor (e.g. WSL). Add nvim
+# here once its config lands in this repo.
+STOW_CORE=(zsh tmux starship wallust)
+CORE_PACMAN=(stow zsh tmux neovim fzf zsh-autosuggestions zsh-syntax-highlighting lazygit)
+CORE_APT=(stow zsh tmux neovim fzf zsh-autosuggestions zsh-syntax-highlighting)
+
+# Hyprland desktop stack — needs a real display, skip these under WSL.
+STOW_DESKTOP=(foot gtk hypr mako waybar)
+DESKTOP_PACMAN=(hyprland hyprpaper hypridle waybar mako foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-applet greetd)
+DESKTOP_APT=(waybar mako-notifier foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-gnome greetd)
+
+PROFILE=""
+case "${1:-}" in
+--minimal | --wsl) PROFILE=minimal ;;
+--full | --desktop) PROFILE=full ;;
+"") ;;
+*)
+	echo "Usage: $0 [--minimal|--full]" >&2
+	exit 1
+	;;
+esac
+if [[ -z "$PROFILE" ]]; then
+	if grep -qi microsoft /proc/version 2>/dev/null; then
+		PROFILE=minimal
+	else
+		PROFILE=full
+	fi
+fi
+echo "==> Profile: $PROFILE"
+
+if command -v pacman >/dev/null; then
+	PKG_MGR=pacman
+elif command -v apt-get >/dev/null; then
+	PKG_MGR=apt
+else
+	echo "No pacman or apt-get found — install packages manually, see README.md." >&2
+	exit 1
+fi
+
+STOW_PKGS=("${STOW_CORE[@]}")
+if [[ "$PKG_MGR" == pacman ]]; then
+	PKGS=("${CORE_PACMAN[@]}")
+else
+	PKGS=("${CORE_APT[@]}")
+fi
+if [[ "$PROFILE" == full ]]; then
+	STOW_PKGS+=("${STOW_DESKTOP[@]}")
+	if [[ "$PKG_MGR" == pacman ]]; then
+		PKGS+=("${DESKTOP_PACMAN[@]}")
+	else
+		PKGS+=("${DESKTOP_APT[@]}")
+	fi
+fi
+
+echo "==> Installing packages via $PKG_MGR"
+case "$PKG_MGR" in
+pacman) sudo pacman -S --needed "${PKGS[@]}" ;;
+apt)
+	sudo apt-get update
+	sudo apt-get install -y "${PKGS[@]}"
+	;;
+esac
+
+# Neither Arch's official repos nor apt ship these two reliably (apt: not
+# at all; Arch: starship is in extra, wallust is AUR-only) — install both
+# the same way regardless of distro, and skip if already present.
+echo
+echo "==> starship / wallust"
+if command -v starship >/dev/null; then
+	echo "--> starship already installed, skipping"
+else
+	echo "--> Installing starship via official installer"
+	curl -sS https://starship.rs/install.sh | sh -s -- -y
+fi
+
+if command -v wallust >/dev/null; then
+	echo "--> wallust already installed, skipping"
+elif command -v cargo >/dev/null; then
+	echo "--> Installing wallust via cargo"
+	cargo install wallust
+else
+	echo "--> wallust needs Rust/cargo (https://rustup.rs) or an AUR helper"
+	echo "      cargo install wallust   (or AUR: yay -S wallust)"
+fi
+
+cat <<EOF
+
+==> Not covered above — not in every distro's default repos, install manually:
+
+  lazygit           https://github.com/jesseduffield/lazygit#installation
+                    (Arch: covered above via pacman)
+  JetBrainsMono Nerd Font
+                    https://www.nerdfonts.com/font-downloads
+                    (Arch AUR: yay -S ttf-jetbrains-mono-nerd)
+EOF
+
+if [[ "$PROFILE" == full ]]; then
+	cat <<'EOF'
+  hyprlauncher      app launcher bound to Super+R in hypr/.config/hypr/hyprland.lua;
+                    install your own or AUR: yay -S hyprlauncher
+  hyprshutdown      optional — Super+M keybind already falls back to hyprctl exit
+                    if this isn't installed, see hyprland.lua
+  adw-gtk3 theme    https://github.com/lassekongo83/adw-gtk3
+                    (Arch AUR: yay -S adw-gtk-theme)
+EOF
+	if [[ "$PKG_MGR" == apt ]]; then
+		cat <<'EOF'
+  hyprland, hyprpaper, hypridle
+                    Not packaged for Ubuntu/Debian. Build from source, see
+                    https://wiki.hyprland.org/Getting-Started/Installation/
+                    or use a distro that ships them (Arch, Fedora).
+EOF
+	fi
+fi
+
+echo
+echo "==> Stowing: ${STOW_PKGS[*]}"
+for pkg in "${STOW_PKGS[@]}"; do
+	stow --restow "$pkg"
+done
+
+cat <<'EOF'
+
+==> One manual step left: apply a wallust colorscheme once, otherwise
+    tmux/foot/mako/waybar have nothing to `include`/`source`:
+      wallust cs theme
+EOF
+
+if [[ "$PROFILE" == full ]]; then
+	cat <<'EOF'
+
+==> system/ was NOT stowed — those are root-owned system files, not $HOME
+    dotfiles. Copy manually, e.g.:
+      sudo cp system/greetd/config.toml /etc/greetd/config.toml
+    That config also runs a `start-hyprland` launch script (referenced via
+    tuigreet --cmd) that isn't part of this repo — install tuigreet
+    (AUR: yay -S greetd-tuigreet) and make sure start-hyprland exists on
+    PATH for the greeter user before enabling greetd.
+EOF
+fi
