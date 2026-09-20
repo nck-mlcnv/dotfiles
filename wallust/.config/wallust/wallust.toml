@@ -11,6 +11,9 @@ mako.target = "~/.config/mako/colors-wallust"
 tmux.template = "tmux-colors.conf"
 tmux.target = "~/.config/wallust/tmux-colors.conf"
 
+nvim.template = "nvim-colors.lua"
+nvim.target = "~/.config/nvim/colors-wallust.lua"
+
 [hooks]
 waybar = "pkill -SIGUSR2 waybar || true"
 mako = "makoctl reload || true"

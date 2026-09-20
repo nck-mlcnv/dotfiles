@@ -48,12 +48,15 @@ or distro:
   that's missing (lazygit, the whole Hyprland stack on non-Arch systems,
   Nerd Fonts, etc).
 - **`wallust`'s generated files don't exist until you apply a colorscheme
-  once.** `mako`, `foot`, `tmux`, and `waybar` all `include`/`source` a
-  file wallust writes (e.g. `~/.cache/wallust/tmux-colors.conf`) — run
-  `wallust cs theme` after install (see above). `tmux.conf` uses
-  `source-file -q` so it survives a missing file; `mako`/`foot`'s
-  `include=` isn't guarded the same way and hasn't been verified to fail
-  gracefully if it's missing.
+  once.** `mako`, `foot`, `tmux`, `waybar`, and `nvim` all `include`/
+  `source`/load a file wallust writes (e.g.
+  `~/.cache/wallust/tmux-colors.conf`) — run `wallust cs theme` after
+  install (see above). `tmux.conf` uses `source-file -q` so it survives a
+  missing file, and `nvim`'s `colorscheme.lua` checks `filereadable`
+  before loading `~/.config/nvim/colors-wallust.lua`, falling back to a
+  transparent background with Neovim's default highlighting; `mako`/
+  `foot`'s `include=` isn't guarded the same way and hasn't been verified
+  to fail gracefully if it's missing.
 - **On WSL, `wallust` doesn't control the terminal's own background.** On
   Arch + foot, `foot-colors.ini` sets foot's background to the same
   wallust color tmux's status bar uses, so they always match. Under WSL
