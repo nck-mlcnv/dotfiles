@@ -67,10 +67,13 @@ machine-specific, flag it in the README's "Portability notes" section so
 it's not mistaken for a plain distro difference.
 
 Monitor rules never go into `hyprland.lua` itself: put them in that
-host's `monitors/<hostname>.lua`, match displays by `desc:` rather than
-port name (`DP-3`, `HDMI-A-1` move with cables/GPUs), and set `vrr` per
-monitor instead of the global `misc.vrr`. `monitors/init.lua` owns the
-catch-all rule.
+host's `monitors/<hostname>.lua`, which returns a list of rule tables
+(not direct `hl.monitor` calls — `monitors/init.lua` applies them). Match
+displays by `desc:` rather than port name (`DP-3`, `HDMI-A-1` move with
+cables/GPUs), set `vrr` per monitor instead of the global `misc.vrr`, and
+mark displays that should be switchable with `SUPER + O` as
+`optional = true` instead of adding new binds. `monitors/init.lua` owns
+the catch-all rule.
 
 ## Shortcuts
 

@@ -23,7 +23,7 @@
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 -- Regeln pro Rechner in monitors/<hostname>.lua, Rückfall-Regel in monitors/init.lua
-require("monitors")
+local monitors = require("monitors")
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -199,6 +199,8 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+-- Optionale Bildschirme (optional = true in monitors/<hostname>.lua) ab-/anschalten
+hl.bind(mainMod .. " + O", monitors.toggle_optional)
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

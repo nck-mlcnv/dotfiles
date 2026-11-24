@@ -92,12 +92,18 @@ or distro:
   `find_temp_file` calls in that script.
 - **Monitor layouts are per host.** `hyprland.lua` only does
   `require("monitors")`; `hypr/.config/hypr/monitors/init.lua` then loads
-  `monitors/<hostname>.lua` (short name from `/etc/hostname`) if that file
-  exists, and always adds the catch-all rule (`output = ""`, preferred
-  mode, auto position/scale) for anything unlisted. Only `arch-desktop.lua`
-  exists so far: Dell G2724D at `0x0` (2560x1440@165, `bitdepth = 10`, needs
-  a 10-bit capable panel) and the LG UltraFine 4K to its right at `2560x0`
-  (scale 1.5), both with `vrr = 1`. Displays are matched by `desc:` (make,
+  `monitors/<hostname>.lua` (short name from `/etc/hostname`, returns a list
+  of `hl.monitor` rule tables) if that file exists, and always adds the
+  catch-all rule (`output = ""`, preferred mode, auto position/scale) for
+  anything unlisted. Only `arch-desktop.lua` exists so far: Dell G2724D at
+  `0x0` (2560x1440@165, `bitdepth = 10`, needs a 10-bit capable panel) and
+  the LG UltraFine 4K to its right at `2560x0` (scale 1.5), both with
+  `vrr = 1`. The LG is marked `optional = true`, so `SUPER + O` disables and
+  re-enables it in Hyprland (no signal, so it drops into standby). That
+  state is kept outside the repo in
+  `$XDG_STATE_HOME/hypr/optional-monitors-off` and survives reloads and
+  reboots — if a display stays dark after login, press `SUPER + O` or
+  delete that file. Displays are matched by `desc:` (make,
   model and serial from `hyprctl monitors`), not by port name, so the
   rules survive swapping cables or GPU ports — but they only match those
   exact physical units. VRR is set per monitor rather than via the global
