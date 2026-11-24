@@ -72,6 +72,14 @@ or distro:
   haven't been verified to fail gracefully if the file is missing. When
   `~/.config/hypr` etc. are stowed as folded directory symlinks, these
   files land inside the repo — `.gitignore` keeps them out of git.
+- **foot's color section name depends on the foot version.** `[colors-dark]`
+  exists since foot 1.26; the old `[colors]` was deprecated in 1.26 and
+  removed in 1.28, so no single name works everywhere (Ubuntu 24.04 ships
+  1.16 and fails with "invalid section name: colors-dark"). The wallust
+  template `wallust/.config/wallust/templates/foot-colors.ini` uses
+  `[colors-dark]`, and `apply.sh` renames it to `[colors]` in the
+  generated file when `foot --version` is older than 1.26. Running
+  `wallust` directly (not via `apply.sh`) skips that fix.
 - **On WSL, `wallust` doesn't control the terminal's own background.** On
   Arch + foot, `foot-colors.ini` sets foot's background to the same
   wallust color tmux's status bar uses, so they always match. Under WSL
@@ -101,3 +109,47 @@ or distro:
   be symlinked with the rest — `install.sh` prints the `cp` command to run
   instead. It also expects a `start-hyprland` launch script that isn't
   part of this repo.
+
+## Ubuntu 24.04 notes
+
+What it took to get this running on Ubuntu 24.04 LTS (NVIDIA RTX 4060 Ti,
+driver 580) after `./install.sh`. The shell side and foot work. The
+Hyprland desktop doesn't yet, see the last point.
+
+1. **Neovim >= 0.12** from the official tarball (unpacked to
+   `/opt/nvim-linux-x86_64`), since apt's `neovim` is too old.
+2. **Rust, wallust and tree-sitter-cli.** `install.sh` skips wallust when
+   there's no `cargo`, so on a fresh Ubuntu nothing gets themed:
+   ```bash
+   curl https://sh.rustup.rs -sSf | sh
+   source ~/.cargo/env
+   cargo install wallust tree-sitter-cli
+   ~/.config/theme/apply.sh
+   ```
+3. **JetBrainsMono Nerd Font, the Nerd Fonts build.** The plain JetBrains Mono
+   from jetbrains.com registers as `JetBrains Mono`, so foot's
+   `JetBrainsMono Nerd Font` silently falls back to another font:
+   ```bash
+   mkdir -p ~/.local/share/fonts/JetBrainsMonoNerd && cd "$_"
+   curl -LO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+   unzip JetBrainsMono.zip '*.ttf' && rm JetBrainsMono.zip
+   fc-cache -f
+   fc-match "JetBrainsMono Nerd Font"   # must name a *NerdFont* file
+   ```
+4. **zsh as login shell:** `chsh -s /usr/bin/zsh`, then log out and back in.
+5. **A Wayland session.** foot is Wayland-only. On NVIDIA, GDM's udev rule
+   (`/usr/lib/udev/rules.d/61-gdm.rules`) sets `PreferredDisplayServer=xorg`,
+   so plain "Ubuntu" at login is X11. Click your user name, then the gear
+   icon, and pick **"Ubuntu on Wayland"**. To make Wayland the default, run
+   `sudo ln -s /dev/null /etc/udev/rules.d/61-gdm.rules` and reboot. Check
+   it with `echo $XDG_SESSION_TYPE`.
+6. **Old foot (1.16).** It needs `[colors]` instead of `[colors-dark]`;
+   `apply.sh` now handles this, see the foot bullet under Portability notes.
+   A missing `~/.cache/wallust` used to make wallust warn "Couldn't create
+   sequence file"; `apply.sh` creates it now.
+7. **Still open: Hyprland and quickshell.** Neither is packaged for 24.04,
+   and `hyprland.lua` uses the Lua config that only very recent Hyprland
+   understands, so it has to be built from source. Until it runs, don't
+   install `system/greetd/config.toml` or enable greetd, since it launches
+   `start-hyprland`. On this NVIDIA card, quickshell's temperature and GPU
+   readings will also be empty (see Portability notes).

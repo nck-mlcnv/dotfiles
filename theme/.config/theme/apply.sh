@@ -71,7 +71,21 @@ jq '{
     special: {background: .base, foreground: .text, cursor: .text},
     colors: (.ansi | to_entries | map({key: "color\(.key)", value: .value}) | from_entries)
 }' "$palette" | write "$cache/wallust-scheme.json"
+# wallust legt seinen Cache-Ordner nicht selbst an und warnt sonst beim
+# ersten Lauf ("Couldn't create sequence file").
+mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/wallust"
 wallust cs -q -f pywal "$cache/wallust-scheme.json"
+
+# foot: [colors-dark] gibt es erst ab 1.26, [colors] seit 1.28 nicht mehr.
+# Das Template nutzt [colors-dark]; für älteres foot (z. B. Ubuntu 24.04
+# mit 1.16) wird der Abschnitt hier umbenannt.
+foot_colors="$config/foot/colors-wallust.ini"
+if command -v foot >/dev/null && [[ -f "$foot_colors" ]]; then
+    foot_version=$(foot --version | awk '{print $3}')
+    if [[ $(printf '%s\n' "$foot_version" 1.26.0 | sort -V | head -n1) != 1.26.0 ]]; then
+        sed -i 's/^\[colors-dark\]$/[colors]/' "$foot_colors"
+    fi
+fi
 
 # Offene tmux-Sitzungen neu einfärben (wallust.toml kennt keine Hooks).
 if command -v tmux >/dev/null && tmux list-sessions >/dev/null 2>&1; then
