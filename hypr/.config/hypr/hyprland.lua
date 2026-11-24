@@ -73,7 +73,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 --- Dark Mode
 hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
 hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3'") 
-env = QT_QPA_PLATFORMTHEME,qt6ct
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
