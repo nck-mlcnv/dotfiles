@@ -22,15 +22,8 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-hl.monitor({
-    output   = "DP-3",
-    mode     = "2560x1440@165",
-    position = "auto",
-    scale    = 1.0,
-    vrr      = 1,
-    bitdepth = 10,
-})
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- Regeln pro Rechner in monitors/<hostname>.lua, Rückfall-Regel in monitors/init.lua
+require("monitors")
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -308,7 +301,3 @@ hl.window_rule({
     match = { class = "^blueman-manager$" },
     float = true,
 })
-
-hl.config({ misc = {
-    vrr = true
-}})
