@@ -52,8 +52,8 @@ local browser = "firefox"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function () 
-  hl.exec_cmd("waybar")
-  hl.exec_cmd("mako")
+  hl.exec_cmd("qs")
+  hl.exec_cmd("udiskie --no-notify")
   hl.exec_cmd("hyprpaper")
   hl.exec_cmd("hypridle")
   hl.exec_cmd("nm-applet --indicator")

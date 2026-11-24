@@ -4,7 +4,7 @@
 #
 # Usage:
 #   ./install.sh              auto-detect profile (minimal under WSL, full otherwise)
-#   ./install.sh --minimal    shell-only: zsh, tmux, starship, wallust (no desktop apps)
+#   ./install.sh --minimal    shell-only: zsh, tmux, starship, wallust, theme (no desktop apps)
 #   ./install.sh --full       everything, including the Hyprland desktop stack
 set -euo pipefail
 
@@ -12,14 +12,16 @@ cd "$(dirname "$0")"
 
 # Packages that make sense with no desktop/compositor (e.g. WSL). Add nvim
 # here once its config lands in this repo.
-STOW_CORE=(zsh tmux starship wallust)
-CORE_PACMAN=(stow zsh tmux neovim fzf zsh-autosuggestions zsh-syntax-highlighting lazygit)
-CORE_APT=(stow zsh tmux neovim fzf zsh-autosuggestions zsh-syntax-highlighting)
+# `theme` holds palette.json + apply.sh (needs jq and wallust); it colors
+# tmux/foot/nvim too, so it belongs here rather than in the desktop stack.
+STOW_CORE=(zsh tmux starship wallust theme)
+CORE_PACMAN=(stow zsh tmux neovim fzf zsh-autosuggestions zsh-syntax-highlighting lazygit jq)
+CORE_APT=(stow zsh tmux neovim fzf zsh-autosuggestions zsh-syntax-highlighting jq)
 
 # Hyprland desktop stack — needs a real display, skip these under WSL.
-STOW_DESKTOP=(foot gtk hypr mako waybar)
-DESKTOP_PACMAN=(hyprland hyprpaper hypridle waybar mako foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-applet greetd)
-DESKTOP_APT=(waybar mako-notifier foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-gnome greetd)
+STOW_DESKTOP=(foot gtk hypr quickshell)
+DESKTOP_PACMAN=(hyprland hyprpaper hypridle hyprlock quickshell udiskie btop foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-applet greetd)
+DESKTOP_APT=(udiskie btop foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-gnome greetd)
 
 PROFILE=""
 case "${1:-}" in
@@ -117,10 +119,13 @@ if [[ "$PROFILE" == full ]]; then
 EOF
 	if [[ "$PKG_MGR" == apt ]]; then
 		cat <<'EOF'
-  hyprland, hyprpaper, hypridle
+  hyprland, hyprpaper, hypridle, hyprlock
                     Not packaged for Ubuntu/Debian. Build from source, see
                     https://wiki.hyprland.org/Getting-Started/Installation/
                     or use a distro that ships them (Arch, Fedora).
+  quickshell        bar, popups and notifications (started as `qs` from
+                    hyprland.lua). Not packaged for Ubuntu/Debian, build from
+                    source: https://quickshell.org
 EOF
 	fi
 fi
@@ -133,9 +138,9 @@ done
 
 cat <<'EOF'
 
-==> One manual step left: apply a wallust colorscheme once, otherwise
-    tmux/foot/mako/waybar have nothing to `include`/`source`:
-      wallust cs theme
+==> One manual step left: apply the theme palette once, otherwise
+    tmux/foot/nvim/hyprlock have nothing to `include`/`source`:
+      ~/.config/theme/apply.sh
 EOF
 
 if [[ "$PROFILE" == full ]]; then

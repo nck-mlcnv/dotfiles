@@ -40,13 +40,19 @@ hier mit nachziehen.
 | `XF86AudioPrev` | Vorheriger Titel (`playerctl`) |
 | `XF86AudioPlay` / `XF86AudioPause` | Play/Pause (`playerctl`) |
 
-### Waybar (Klicks, kein Keyboard-Shortcut)
+### Quickshell-Leiste (Maus, keine globalen Shortcuts)
 
 | Aktion | Effekt |
 |---|---|
 | Klick auf Workspace-Zahl | Zu diesem Workspace wechseln |
-| Scroll hoch/runter über Workspaces | Workspace vor/zurück |
-| Klick auf Lautstärke-Icon | `pavucontrol` öffnen |
+| Scroll hoch/runter über Workspaces | Vorheriger/nächster Workspace auf diesem Monitor |
+| Klick auf Uhr | Kalender-Popup |
+| Klick auf Systemwerte (CPU, RAM, …) | System-Popup |
+| Klick auf Glocke / Lautstärke / Bluetooth / Netzwerk / Power | Jeweiliges Popup |
+| Klick auf freie Stelle der Leiste | Offenes Popup schließen |
+| `Esc` | Offenes Popup schließen |
+| `Enter` / `Esc` im WLAN-Passwortfeld | Verbinden / nur die Eingabe abbrechen |
+| Klick auf Benachrichtigung (Toast oder Zentrale) | Standardaktion der Benachrichtigung |
 
 ## tmux
 

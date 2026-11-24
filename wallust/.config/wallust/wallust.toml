@@ -1,20 +1,9 @@
 [templates]
-waybar.template = "waybar-colors.css"
-waybar.target = "~/.config/waybar/colors-wallust.css"
-
 foot.template = "foot-colors.ini"
 foot.target = "~/.config/foot/colors-wallust.ini"
-
-mako.template = "mako-colors"
-mako.target = "~/.config/mako/colors-wallust"
 
 tmux.template = "tmux-colors.conf"
 tmux.target = "~/.config/wallust/tmux-colors.conf"
 
 nvim.template = "nvim-colors.lua"
 nvim.target = "~/.config/nvim/colors-wallust.lua"
-
-[hooks]
-waybar = "pkill -SIGUSR2 waybar || true"
-mako = "makoctl reload || true"
-tmux = "tmux source-file ~/.config/wallust/tmux-colors.conf 2>/dev/null || true"

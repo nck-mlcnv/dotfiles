@@ -1,8 +1,0 @@
-font=JetBrainsMono Nerd Font 12
-include=~/.config/mako/colors-wallust
-border-size=2
-border-radius=6
-default-timeout=5000
-padding=10
-margin=10
-anchor=top-right
