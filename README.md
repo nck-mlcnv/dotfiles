@@ -12,9 +12,8 @@ Two profiles:
 - `--full` (default on a real desktop) — everything, including the
   Hyprland/quickshell/foot desktop stack.
 - `--minimal` (default when `/proc/version` mentions WSL) — just the
-  shell bits: `zsh`, `tmux`, `starship`, `wallust`, `theme`. Use this on
-  WSL or any headless/non-desktop box. Add `nvim` to `STOW_CORE` in
-  `install.sh` once its config lands here.
+  shell bits: `zsh`, `tmux`, `starship`, `wallust`, `theme`, `nvim`. Use
+  this on WSL or any headless/non-desktop box.
 
 Auto-detection just picks the sensible default — pass `--minimal`/`--full`
 explicitly to override it either way.
@@ -51,6 +50,15 @@ or distro:
   since neither is in apt) and prints a manual-install list for the rest
   that's missing (lazygit, the whole Hyprland stack and quickshell on
   non-Arch systems, Nerd Fonts, etc).
+- **The nvim config needs a recent Neovim and a build toolchain.**
+  nvim-treesitter (main branch) requires Neovim >= 0.12, `tree-sitter-cli`
+  >= 0.26.1 and a C compiler; telescope-fzf-native builds with `make`;
+  blink.cmp compiles its fuzzy matcher with `cargo`; Telescope's live grep
+  needs `ripgrep`; mason needs `unzip`/`curl`. Arch ships all of it (Rust
+  via rustup). Debian/Ubuntu's `neovim` and `tree-sitter-cli` are too old,
+  so `install.sh` leaves them out of the apt list and prints where to get
+  them instead. lazy.nvim clones itself and every plugin on the first
+  `nvim` start, so that first launch needs network access.
 - **Generated color files don't exist until you run `apply.sh` once.**
   `foot`, `tmux`, `nvim`, and `hyprlock` all `include`/`source`/load a
   file that `~/.config/theme/apply.sh` writes, directly or via wallust

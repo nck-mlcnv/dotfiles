@@ -2,7 +2,7 @@
 
 Alle Tastenkürzel, die in diesem Repo konfiguriert sind. Bei Änderungen an
 `hypr/.config/hypr/hyprland.lua`, `tmux/.tmux.conf`, `zsh/.zshrc` oder den
-Keymaps in `nvim/.config/nvim/lua/config/` bitte hier mit nachziehen.
+Keymaps unter `nvim/.config/nvim/lua/` bitte hier mit nachziehen.
 
 ## Hyprland
 

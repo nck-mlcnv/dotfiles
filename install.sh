@@ -4,19 +4,22 @@
 #
 # Usage:
 #   ./install.sh              auto-detect profile (minimal under WSL, full otherwise)
-#   ./install.sh --minimal    shell-only: zsh, tmux, starship, wallust, theme (no desktop apps)
+#   ./install.sh --minimal    shell-only: zsh, tmux, starship, wallust, theme, nvim (no desktop apps)
 #   ./install.sh --full       everything, including the Hyprland desktop stack
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
-# Packages that make sense with no desktop/compositor (e.g. WSL). Add nvim
-# here once its config lands in this repo.
+# Packages that make sense with no desktop/compositor (e.g. WSL).
 # `theme` holds palette.json + apply.sh (needs jq and wallust); it colors
 # tmux/foot/nvim too, so it belongs here rather than in the desktop stack.
-STOW_CORE=(zsh tmux starship wallust theme)
-CORE_PACMAN=(stow zsh tmux neovim fzf zsh-autosuggestions zsh-syntax-highlighting lazygit jq)
-CORE_APT=(stow zsh tmux neovim fzf zsh-autosuggestions zsh-syntax-highlighting jq)
+# nvim's plugins need ripgrep (Telescope live grep), a C compiler + make
+# (treesitter parsers, telescope-fzf-native), tree-sitter-cli, and
+# unzip/curl (mason). apt's neovim and tree-sitter-cli are too old for
+# nvim-treesitter, so on apt both are printed as manual installs instead.
+STOW_CORE=(zsh tmux starship wallust theme nvim)
+CORE_PACMAN=(stow zsh tmux neovim fzf zsh-autosuggestions zsh-syntax-highlighting lazygit jq ripgrep tree-sitter-cli base-devel unzip curl)
+CORE_APT=(stow zsh tmux fzf zsh-autosuggestions zsh-syntax-highlighting jq ripgrep build-essential unzip curl)
 
 # Hyprland desktop stack — needs a real display, skip these under WSL.
 STOW_DESKTOP=(foot gtk hypr quickshell)
@@ -107,6 +110,22 @@ cat <<EOF
                     https://www.nerdfonts.com/font-downloads
                     (Arch AUR: yay -S ttf-jetbrains-mono-nerd)
 EOF
+
+cat <<'EOF'
+  Rust/cargo        blink.cmp (nvim) compiles its fuzzy matcher with
+                    `cargo build --release` when lazy.nvim installs it:
+                    https://rustup.rs
+EOF
+
+if [[ "$PKG_MGR" == apt ]]; then
+	cat <<'EOF'
+  neovim >= 0.12, tree-sitter-cli >= 0.26.1
+                    Needed by nvim-treesitter; Debian/Ubuntu repos ship older
+                    versions. Neovim: tarball/AppImage from
+                    https://github.com/neovim/neovim/releases
+                    tree-sitter-cli: cargo install tree-sitter-cli
+EOF
+fi
 
 if [[ "$PROFILE" == full ]]; then
 	cat <<'EOF'
