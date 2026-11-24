@@ -16,11 +16,11 @@ Keymaps unter `nvim/.config/nvim/lua/` bitte hier mit nachziehen.
 | `SUPER + E` | Dateimanager öffnen (`thunar`) |
 | `SUPER + V` | Fenster floaten (toggle) |
 | `SUPER + R` | Launcher öffnen (`hyprlauncher`) |
-| `SUPER + P` | Pseudo-Tiling |
+| `SUPER + P` | Optionale Bildschirme ab-/anschalten, mit Meldung in der Leiste. Nur auf Rechnern mit `optional = true` in `monitors/<hostname>.lua` (auf `arch-desktop`: der LG). Zustand bleibt über Reloads und Neustarts erhalten |
+| `SUPER + SHIFT + P` | Pseudo-Tiling |
 | `SUPER + J` | Split umschalten (nur Dwindle-Layout) |
 | `SUPER + B` | Browser öffnen (`zen`) |
 | `SUPER + F` | Vollbild (toggle) |
-| `SUPER + O` | Optionale Bildschirme ab-/anschalten (`optional = true` in `monitors/<hostname>.lua`; auf `arch-desktop` der LG). Zustand bleibt über Reloads und Neustarts erhalten |
 | `SUPER + ←/→/↑/↓` | Fokus zwischen Fenstern bewegen |
 | `SUPER + 0–9` | Zu Workspace 0–9 wechseln |
 | `SUPER + SHIFT + 0–9` | Aktives Fenster zu Workspace 0–9 verschieben |

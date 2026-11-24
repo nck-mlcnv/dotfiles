@@ -71,9 +71,10 @@ host's `monitors/<hostname>.lua`, which returns a list of rule tables
 (not direct `hl.monitor` calls — `monitors/init.lua` applies them). Match
 displays by `desc:` rather than port name (`DP-3`, `HDMI-A-1` move with
 cables/GPUs), set `vrr` per monitor instead of the global `misc.vrr`, and
-mark displays that should be switchable with `SUPER + O` as
-`optional = true` instead of adding new binds. `monitors/init.lua` owns
-the catch-all rule.
+mark displays that should be switchable with `SUPER + P` as
+`optional = true` (plus a short `label` for the Quickshell toast) instead
+of adding new binds — the bind only exists on hosts that have one.
+`monitors/init.lua` owns the catch-all rule.
 
 ## Shortcuts
 

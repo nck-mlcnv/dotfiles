@@ -6,14 +6,20 @@
 -- Portnamen hängen an GPU, Anschluss und Kabel. Die Beschreibungen zeigt
 -- `hyprctl monitors`. VRR nur pro Bildschirm setzen, nicht global über misc.vrr.
 --
--- `optional = true` an einer Regel: Der Bildschirm lässt sich mit
--- toggle_optional() (in hyprland.lua auf SUPER + O) in Hyprland ab- und
--- anschalten. Abgeschaltet bekommt er kein Signal mehr und geht von selbst in
--- Standby; seine Workspaces wandern auf die übrigen Bildschirme. Der Zustand
--- liegt in $XDG_STATE_HOME/hypr/optional-monitors-off und übersteht Reloads
--- und Neustarts.
+-- Zusätzliche Felder, die nicht an Hyprland gehen:
+--   optional = true   Bildschirm lässt sich mit toggle_optional() ab- und
+--                     anschalten (in hyprland.lua auf SUPER + P, nur auf
+--                     Rechnern mit mindestens einem optionalen Bildschirm).
+--                     Abgeschaltet bekommt er kein Signal mehr und geht von
+--                     selbst in Standby; seine Workspaces wandern auf die
+--                     übrigen Bildschirme. Der Zustand liegt in
+--                     $XDG_STATE_HOME/hypr/optional-monitors-off und übersteht
+--                     Reloads und Neustarts.
+--   label = "…"       Anzeigename für die Meldung in der Quickshell-Leiste.
 
 local M = {}
+
+local LOCAL_KEYS = { optional = true, label = true }
 
 local function hostname()
     local f = io.open("/etc/hostname")
@@ -54,13 +60,17 @@ local function write_optional_off(off)
     end
 end
 
+local function shell_quote(s)
+    return "'" .. s:gsub("'", [['\'']]) .. "'"
+end
+
 local optional = {}
 local optional_off = read_optional_off()
 
 local function apply(spec, off)
     local rule = {}
     for k, v in pairs(spec) do
-        if k ~= "optional" then
+        if not LOCAL_KEYS[k] then
             rule[k] = v
         end
     end
@@ -68,6 +78,16 @@ local function apply(spec, off)
     -- vorigen Regel für denselben Bildschirm, ein abgeschalteter bliebe sonst aus.
     rule.disabled = spec.disabled == true or (spec.optional == true and off)
     hl.monitor(rule)
+end
+
+-- Toast in der Quickshell-Leiste (IpcHandler "monitors" in overlay/DeviceWatcher.qml).
+-- Läuft Quickshell nicht, schlägt nur dieser Aufruf fehl.
+local function notify(off)
+    local names = {}
+    for _, spec in ipairs(optional) do
+        table.insert(names, spec.label or spec.output:gsub("^desc:", ""))
+    end
+    hl.exec_cmd("qs ipc call monitors toggled " .. tostring(off) .. " " .. shell_quote(table.concat(names, ", ")))
 end
 
 -- Keine Host-Datei ist normal (anderer Rechner, VM) und wird übersprungen.
@@ -88,6 +108,11 @@ end
 -- Alles ohne eigene Regel: native Auflösung, automatisch daneben, Skalierung automatisch
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
+-- Ob dieser Rechner optionale Bildschirme hat (sonst wird kein Shortcut gebunden)
+function M.has_optional()
+    return #optional > 0
+end
+
 -- Alle optionalen Bildschirme dieses Rechners ab- bzw. wieder anschalten
 function M.toggle_optional()
     if #optional == 0 then
@@ -98,6 +123,7 @@ function M.toggle_optional()
     for _, spec in ipairs(optional) do
         apply(spec, optional_off)
     end
+    notify(optional_off)
 end
 
 return M

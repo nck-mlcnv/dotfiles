@@ -195,12 +195,15 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
--- Optionale Bildschirme (optional = true in monitors/<hostname>.lua) ab-/anschalten
-hl.bind(mainMod .. " + O", monitors.toggle_optional)
+-- Optionale Bildschirme ab-/anschalten. Nur auf Rechnern, deren
+-- monitors/<hostname>.lua einen Bildschirm mit optional = true hat.
+if monitors.has_optional() then
+    hl.bind(mainMod .. " + P", monitors.toggle_optional)
+end
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

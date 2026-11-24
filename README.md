@@ -98,12 +98,14 @@ or distro:
   anything unlisted. Only `arch-desktop.lua` exists so far: Dell G2724D at
   `0x0` (2560x1440@165, `bitdepth = 10`, needs a 10-bit capable panel) and
   the LG UltraFine 4K to its right at `2560x0` (scale 1.5), both with
-  `vrr = 1`. The LG is marked `optional = true`, so `SUPER + O` disables and
-  re-enables it in Hyprland (no signal, so it drops into standby). That
-  state is kept outside the repo in
-  `$XDG_STATE_HOME/hypr/optional-monitors-off` and survives reloads and
-  reboots — if a display stays dark after login, press `SUPER + O` or
-  delete that file. Displays are matched by `desc:` (make,
+  `vrr = 1`. The LG stays "connected" over HDMI even when powered off, so
+  it's marked `optional = true`: `SUPER + P` disables and re-enables it in
+  Hyprland (no signal, so it drops into standby) and shows a toast via
+  `qs ipc call monitors toggled`. That bind is only registered on hosts
+  whose file has an optional display. The off state is kept outside the
+  repo in `$XDG_STATE_HOME/hypr/optional-monitors-off` and survives
+  reloads and reboots — if a display stays dark after login, press
+  `SUPER + P` or delete that file. Displays are matched by `desc:` (make,
   model and serial from `hyprctl monitors`), not by port name, so the
   rules survive swapping cables or GPU ports — but they only match those
   exact physical units. VRR is set per monitor rather than via the global

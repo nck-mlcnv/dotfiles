@@ -1,5 +1,5 @@
 -- arch-desktop: Dell links, LG rechts daneben, beide mit VRR.
--- Der LG wird nur bei Bedarf gebraucht: SUPER + O schaltet ihn ab/an.
+-- Der LG wird nur bei Bedarf gebraucht: SUPER + P schaltet ihn ab/an.
 return {
     -- Dell G2724D: 1440p, 165 Hz, 10-bit-Panel
     {
@@ -19,5 +19,6 @@ return {
         scale    = 1.5,
         vrr      = 1,
         optional = true,
+        label    = "LG UltraFine",
     },
 }
