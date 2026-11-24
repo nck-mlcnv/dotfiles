@@ -80,7 +80,8 @@ of adding new binds — the bind only exists on hosts that have one.
 
 `SHORTCUTS.md` documents every keybinding actually configured in this
 repo. Any change to keybindings in `hypr/.config/hypr/hyprland.lua`,
-`tmux/.tmux.conf`, the custom `bindkey` lines in `zsh/.zshrc`, or the
+`tmux/.tmux.conf`, the `[key-bindings]` section of
+`foot/.config/foot/foot.ini`, the custom `bindkey` lines in `zsh/.zshrc`, or the
 nvim keymaps (`vim.keymap.set` calls and the blink.cmp preset under
 `nvim/.config/nvim/lua/`) must be reflected there in the same change —
 don't leave it to a separate pass. Only document bindings this repo

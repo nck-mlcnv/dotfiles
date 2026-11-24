@@ -1,8 +1,8 @@
 # Shortcuts-Übersicht
 
 Alle Tastenkürzel, die in diesem Repo konfiguriert sind. Bei Änderungen an
-`hypr/.config/hypr/hyprland.lua`, `tmux/.tmux.conf`, `zsh/.zshrc` oder den
-Keymaps unter `nvim/.config/nvim/lua/` bitte hier mit nachziehen.
+`hypr/.config/hypr/hyprland.lua`, `foot/.config/foot/foot.ini`,
+`tmux/.tmux.conf`, `zsh/.zshrc` oder den Keymaps unter `nvim/.config/nvim/lua/` bitte hier mit nachziehen.
 
 ## Hyprland
 
@@ -55,6 +55,16 @@ Keymaps unter `nvim/.config/nvim/lua/` bitte hier mit nachziehen.
 | `Esc` | Offenes Popup schließen |
 | `Enter` / `Esc` im WLAN-Passwortfeld | Verbinden / nur die Eingabe abbrechen |
 | Klick auf Benachrichtigung (Toast oder Zentrale) | Standardaktion der Benachrichtigung |
+
+## foot (Terminal)
+
+| Shortcut | Aktion |
+|---|---|
+| `Strg + V` | Aus der Zwischenablage einfügen (zusätzlich zum foot-Standard `Strg + Shift + V`) |
+
+foot fängt `Strg + V` damit ab, Programme im Terminal bekommen es nicht
+mehr: in Neovim startet man den Visual-Block-Modus stattdessen mit
+`Strg + Q`, und zshs `quoted-insert` (`^V`) ist nicht mehr erreichbar.
 
 ## tmux
 
