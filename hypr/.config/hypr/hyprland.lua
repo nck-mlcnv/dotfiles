@@ -22,15 +22,8 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-hl.monitor({
-    output   = "DP-3",
-    mode     = "2560x1440@165",
-    position = "auto",
-    scale    = 1.0,
-    vrr      = 1,
-    bitdepth = 10,
-})
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- Regeln pro Rechner in monitors/<hostname>.lua, Rückfall-Regel in monitors/init.lua
+local monitors = require("monitors")
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -80,7 +73,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 --- Dark Mode
 hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
 hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3'") 
-env = QT_QPA_PLATFORMTHEME,qt6ct
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
@@ -202,10 +195,15 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+-- Optionale Bildschirme ab-/anschalten. Nur auf Rechnern, deren
+-- monitors/<hostname>.lua einen Bildschirm mit optional = true hat.
+if monitors.has_optional() then
+    hl.bind(mainMod .. " + P", monitors.toggle_optional)
+end
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -308,7 +306,3 @@ hl.window_rule({
     match = { class = "^blueman-manager$" },
     float = true,
 })
-
-hl.config({ misc = {
-    vrr = true
-}})

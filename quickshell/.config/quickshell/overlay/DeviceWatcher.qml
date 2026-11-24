@@ -211,6 +211,21 @@ Scope {
         }
     }
 
+    // Von Hyprland nach SUPER + P (hypr/.config/hypr/monitors/init.lua):
+    // qs ipc call monitors toggled <true = abgeschaltet> "<Namen>"
+    IpcHandler {
+        target: "monitors"
+
+        function toggled(off: bool, names: string): void {
+            Notices.showToast({
+                icon: "monitor",
+                neutral: off,
+                title: off ? "Bildschirm abgeschaltet" : "Bildschirm eingeschaltet",
+                detail: names
+            });
+        }
+    }
+
     Process {
         id: mountWatcher
 

@@ -90,12 +90,28 @@ or distro:
   reboots is fine, but on Intel (`coretemp`) or NVIDIA these values come
   back as `null`. Check `cat /sys/class/hwmon/hwmon*/name` and adjust the
   `find_temp_file` calls in that script.
-- **`hyprland.lua`'s monitor block is for this machine's display.** The
-  `DP-3` rule pins 2560x1440@165 with `vrr = 1` and `bitdepth = 10` (needs
-  a 10-bit capable panel). Any other output falls through to the
-  catch-all rule (`output = ""`, preferred mode, auto position/scale), so
-  on new hardware check `hyprctl monitors` and adjust or drop the `DP-3`
-  block.
+- **Monitor layouts are per host.** `hyprland.lua` only does
+  `require("monitors")`; `hypr/.config/hypr/monitors/init.lua` then loads
+  `monitors/<hostname>.lua` (short name from `/etc/hostname`, returns a list
+  of `hl.monitor` rule tables) if that file exists, and always adds the
+  catch-all rule (`output = ""`, preferred mode, auto position/scale) for
+  anything unlisted. Only `arch-desktop.lua` exists so far: Dell G2724D at
+  `0x0` (2560x1440@165, `bitdepth = 10`, needs a 10-bit capable panel) and
+  the LG UltraFine 4K to its right at `2560x0` (scale 1.5), both with
+  `vrr = 1`. The LG stays "connected" over HDMI even when powered off, so
+  it's marked `optional = true`: `SUPER + P` disables and re-enables it in
+  Hyprland (no signal, so it drops into standby) and shows a toast via
+  `qs ipc call monitors toggled`. That bind is only registered on hosts
+  whose file has an optional display. The off state is kept outside the
+  repo in `$XDG_STATE_HOME/hypr/optional-monitors-off` and survives
+  reloads and reboots — if a display stays dark after login, press
+  `SUPER + P` or delete that file. Displays are matched by `desc:` (make,
+  model and serial from `hyprctl monitors`), not by port name, so the
+  rules survive swapping cables or GPU ports — but they only match those
+  exact physical units. VRR is set per monitor rather than via the global
+  `misc.vrr`, so unknown displays (laptop panels, VMs, projectors) run
+  without it. On a new machine: check `hyprctl monitors`, create
+  `monitors/$(cat /etc/hostname).lua`, then `stow -R hypr`.
 - **`system/` is not stowed.** `greetd`'s config belongs in
   `/etc/greetd/config.toml`, a root-owned file outside `$HOME`, so it can't
   be symlinked with the rest — `install.sh` prints the `cp` command to run

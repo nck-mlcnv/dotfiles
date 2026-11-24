@@ -60,11 +60,21 @@ greetd note at the bottom of `install.sh`.
 ## Hardware-specific values
 
 Some config values are tied to *this machine*, not just this distro —
-e.g. the `DP-3` monitor block in `hypr/.config/hypr/hyprland.lua`, or
-quickshell's `scripts/system-stats.sh` looking up AMD-only sensor names
+e.g. the per-host monitor rules in `hypr/.config/hypr/monitors/<hostname>.lua`,
+or quickshell's `scripts/system-stats.sh` looking up AMD-only sensor names
 (`k10temp`, `amdgpu`). If you add something similarly
 machine-specific, flag it in the README's "Portability notes" section so
 it's not mistaken for a plain distro difference.
+
+Monitor rules never go into `hyprland.lua` itself: put them in that
+host's `monitors/<hostname>.lua`, which returns a list of rule tables
+(not direct `hl.monitor` calls — `monitors/init.lua` applies them). Match
+displays by `desc:` rather than port name (`DP-3`, `HDMI-A-1` move with
+cables/GPUs), set `vrr` per monitor instead of the global `misc.vrr`, and
+mark displays that should be switchable with `SUPER + P` as
+`optional = true` (plus a short `label` for the Quickshell toast) instead
+of adding new binds — the bind only exists on hosts that have one.
+`monitors/init.lua` owns the catch-all rule.
 
 ## Shortcuts
 
