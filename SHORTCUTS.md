@@ -1,8 +1,8 @@
 # Shortcuts-Übersicht
 
 Alle Tastenkürzel, die in diesem Repo konfiguriert sind. Bei Änderungen an
-`hypr/.config/hypr/hyprland.lua`, `tmux/.tmux.conf` oder `zsh/.zshrc` bitte
-hier mit nachziehen.
+`hypr/.config/hypr/hyprland.lua`, `tmux/.tmux.conf`, `zsh/.zshrc` oder den
+Keymaps in `nvim/.config/nvim/lua/config/` bitte hier mit nachziehen.
 
 ## Hyprland
 
@@ -93,3 +93,27 @@ Zusätzlich bindet `fzf` beim Sourcen seiner `key-bindings.zsh` (siehe
 | `Strg + R` | Fuzzy-Suche in der Shell-History |
 | `Strg + T` | Fuzzy-Datei-Auswahl, Pfad in die Kommandozeile einfügen |
 | `Alt + C` | Fuzzy-Verzeichniswechsel (`cd`) |
+
+## Neovim
+
+Leader ist `Leertaste`.
+
+| Shortcut | Modus | Aktion |
+|---|---|---|
+| `Leader` dann `p` `v` | Normal | Dateibrowser öffnen (netrw, `:Ex`) |
+| `Leader` dann `p` `f` | Normal | Telescope: Dateien suchen |
+| `Leader` dann `p` `s` | Normal | Telescope: Live-Grep im Projekt |
+| `Strg + P` | Normal | Telescope: Git-Dateien suchen (inkl. versteckter) |
+| `Esc` | Normal | Suchmarkierung ausblenden (`:nohlsearch`) |
+
+Die Autovervollständigung `blink.cmp` nutzt das `default`-Preset (siehe
+`keymap = { preset = 'default' }` in `lua/plugins/plugins.lua`):
+
+| Shortcut | Modus | Aktion |
+|---|---|---|
+| `Strg + Leertaste` | Insert | Menü öffnen, nochmal: Doku ein-/ausblenden |
+| `Strg + Y` | Insert | Vorschlag übernehmen |
+| `Strg + E` | Insert | Menü abbrechen |
+| `Strg + N` / `Strg + P`, `↓` / `↑` | Insert | Nächster/vorheriger Vorschlag |
+| `Strg + F` / `Strg + B` | Insert | Doku-Fenster runter/hoch scrollen |
+| `Tab` / `Shift + Tab` | Insert | Im Snippet zum nächsten/vorherigen Platzhalter |
