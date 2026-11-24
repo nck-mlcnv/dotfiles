@@ -26,11 +26,11 @@ hl.monitor({
     output   = "DP-3",
     mode     = "2560x1440@165",
     position = "auto",
-    scale    = "auto",
-    vrr      = 1
+    scale    = 1.0,
+    vrr      = 1,
+    bitdepth = 10,
 })
-hl.monitor({ output = "HDMI-A-1", disabled = true})
-
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -40,7 +40,7 @@ hl.monitor({ output = "HDMI-A-1", disabled = true})
 local terminal = "foot"
 local fileManager = "thunar"
 local menu = "hyprlauncher"
-local browser = "firefox"
+local browser = "zen"
 
 -------------------
 ---- AUTOSTART ----
@@ -59,6 +59,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("nm-applet --indicator")
   hl.exec_cmd("blueman-applet")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
+  hl.exec_cmd("easyeffects --service-mode --hide-window")
 end)
 
 
@@ -107,7 +108,8 @@ hl.config({
     misc = {
         force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
-	disable_splash_rendering = true,
+        background_color = "rgb(0c0c0c)",
+        disable_splash_rendering = true,
     },
 })
 
@@ -203,6 +205,7 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

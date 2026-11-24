@@ -18,7 +18,8 @@ hier mit nachziehen.
 | `SUPER + R` | Launcher öffnen (`hyprlauncher`) |
 | `SUPER + P` | Pseudo-Tiling |
 | `SUPER + J` | Split umschalten (nur Dwindle-Layout) |
-| `SUPER + B` | Browser öffnen (`firefox`) |
+| `SUPER + B` | Browser öffnen (`zen`) |
+| `SUPER + F` | Vollbild (toggle) |
 | `SUPER + ←/→/↑/↓` | Fokus zwischen Fenstern bewegen |
 | `SUPER + 0–9` | Zu Workspace 0–9 wechseln |
 | `SUPER + SHIFT + 0–9` | Aktives Fenster zu Workspace 0–9 verschieben |

@@ -20,8 +20,8 @@ CORE_APT=(stow zsh tmux neovim fzf zsh-autosuggestions zsh-syntax-highlighting j
 
 # Hyprland desktop stack — needs a real display, skip these under WSL.
 STOW_DESKTOP=(foot gtk hypr quickshell)
-DESKTOP_PACMAN=(hyprland hyprpaper hypridle hyprlock quickshell udiskie btop foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-applet greetd)
-DESKTOP_APT=(udiskie btop foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-gnome greetd)
+DESKTOP_PACMAN=(hyprland hyprpaper hypridle hyprlock quickshell udiskie btop easyeffects foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-applet greetd)
+DESKTOP_APT=(udiskie btop easyeffects foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-gnome greetd)
 
 PROFILE=""
 case "${1:-}" in
@@ -112,6 +112,10 @@ if [[ "$PROFILE" == full ]]; then
 	cat <<'EOF'
   hyprlauncher      app launcher bound to Super+R in hypr/.config/hypr/hyprland.lua;
                     install your own or AUR: yay -S hyprlauncher
+  zen               browser bound to Super+B in hypr/.config/hypr/hyprland.lua;
+                    https://zen-browser.app (tarball to /opt/zen, symlink as
+                    /usr/local/bin/zen). AUR/Flatpak builds may use another
+                    command name, adjust `browser` in hyprland.lua then
   hyprshutdown      optional — Super+M keybind already falls back to hyprctl exit
                     if this isn't installed, see hyprland.lua
   adw-gtk3 theme    https://github.com/lassekongo83/adw-gtk3

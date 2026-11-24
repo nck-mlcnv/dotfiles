@@ -82,6 +82,12 @@ or distro:
   reboots is fine, but on Intel (`coretemp`) or NVIDIA these values come
   back as `null`. Check `cat /sys/class/hwmon/hwmon*/name` and adjust the
   `find_temp_file` calls in that script.
+- **`hyprland.lua`'s monitor block is for this machine's display.** The
+  `DP-3` rule pins 2560x1440@165 with `vrr = 1` and `bitdepth = 10` (needs
+  a 10-bit capable panel). Any other output falls through to the
+  catch-all rule (`output = ""`, preferred mode, auto position/scale), so
+  on new hardware check `hyprctl monitors` and adjust or drop the `DP-3`
+  block.
 - **`system/` is not stowed.** `greetd`'s config belongs in
   `/etc/greetd/config.toml`, a root-owned file outside `$HOME`, so it can't
   be symlinked with the rest — `install.sh` prints the `cp` command to run
