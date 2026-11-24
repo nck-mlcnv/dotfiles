@@ -10,26 +10,29 @@ manual installation, and stows everything except `system/` (see below).
 Two profiles:
 
 - `--full` (default on a real desktop) — everything, including the
-  Hyprland/waybar/mako/foot desktop stack.
+  Hyprland/quickshell/foot desktop stack.
 - `--minimal` (default when `/proc/version` mentions WSL) — just the
-  shell bits: `zsh`, `tmux`, `starship`, `wallust`. Use this on WSL or any
-  headless/non-desktop box. Add `nvim` to `STOW_CORE` in `install.sh` once
-  its config lands here.
+  shell bits: `zsh`, `tmux`, `starship`, `wallust`, `theme`, `nvim`. Use
+  this on WSL or any headless/non-desktop box.
 
 Auto-detection just picks the sensible default — pass `--minimal`/`--full`
 explicitly to override it either way.
 
-After `install.sh` finishes, apply a colorscheme once so wallust's
-generated files exist (`tmux`, and on `--full` also `foot`/`mako`/`waybar`
-read from these — nothing is generated until this has run at least once):
+After `install.sh` finishes, apply the palette once so the generated
+color files exist (`tmux`/`nvim`, and on `--full` also `foot`, `hyprlock`
+and `hyprlauncher` read from these — nothing is generated until this has
+run at least once):
 
 ```bash
-wallust cs theme
+~/.config/theme/apply.sh
 ```
 
-`theme` is the colorscheme shipped in
-`wallust/.config/wallust/colorschemes/theme.json`; re-run this any time
-you switch schemes or wipe `~/.cache/wallust`. This step is manual on
+The single source of colors is `theme/.config/theme/palette.json`.
+`apply.sh` (needs `jq` and `wallust`) writes the hyprlock/hyprlauncher
+color files directly and feeds the 16 terminal colors to wallust for
+foot/tmux/nvim. Re-run it after editing the palette or wiping
+`~/.cache/theme`. The quickshell bar reads `palette.json` itself and picks
+up changes live, so it doesn't need the script. This step is manual on
 purpose — `install.sh` does not run it for you.
 
 ## Portability notes
@@ -45,18 +48,30 @@ or distro:
 - **Not every package is in every distro's repos.** `install.sh` installs
   `starship` and `wallust` itself (official installer / `cargo install`,
   since neither is in apt) and prints a manual-install list for the rest
-  that's missing (lazygit, the whole Hyprland stack on non-Arch systems,
-  Nerd Fonts, etc).
-- **`wallust`'s generated files don't exist until you apply a colorscheme
-  once.** `mako`, `foot`, `tmux`, `waybar`, and `nvim` all `include`/
-  `source`/load a file wallust writes (e.g.
-  `~/.cache/wallust/tmux-colors.conf`) — run `wallust cs theme` after
-  install (see above). `tmux.conf` uses `source-file -q` so it survives a
-  missing file, and `nvim`'s `colorscheme.lua` checks `filereadable`
-  before loading `~/.config/nvim/colors-wallust.lua`, falling back to a
-  transparent background with Neovim's default highlighting; `mako`/
-  `foot`'s `include=` isn't guarded the same way and hasn't been verified
-  to fail gracefully if it's missing.
+  that's missing (lazygit, the whole Hyprland stack and quickshell on
+  non-Arch systems, Nerd Fonts, etc).
+- **The nvim config needs a recent Neovim and a build toolchain.**
+  nvim-treesitter (main branch) requires Neovim >= 0.12, `tree-sitter-cli`
+  >= 0.26.1 and a C compiler; telescope-fzf-native builds with `make`;
+  blink.cmp compiles its fuzzy matcher with `cargo`; Telescope's live grep
+  needs `ripgrep`; mason needs `unzip`/`curl`. Arch ships all of it (Rust
+  via rustup). Debian/Ubuntu's `neovim` and `tree-sitter-cli` are too old,
+  so `install.sh` leaves them out of the apt list and prints where to get
+  them instead. lazy.nvim clones itself and every plugin on the first
+  `nvim` start, so that first launch needs network access.
+- **Generated color files don't exist until you run `apply.sh` once.**
+  `foot`, `tmux`, `nvim`, and `hyprlock` all `include`/`source`/load a
+  file that `~/.config/theme/apply.sh` writes, directly or via wallust
+  (e.g. `~/.config/wallust/tmux-colors.conf`,
+  `~/.config/hypr/hyprlock-colors.conf`) — run it after install (see
+  above). `tmux.conf` uses `source-file -q` so it survives a missing
+  file, and `nvim`'s `colorscheme.lua` checks `filereadable` before
+  loading `~/.config/nvim/colors-wallust.lua`, falling back to a
+  transparent background with Neovim's default highlighting; `foot`'s
+  `include=` and hyprlock's `source =` aren't guarded the same way and
+  haven't been verified to fail gracefully if the file is missing. When
+  `~/.config/hypr` etc. are stowed as folded directory symlinks, these
+  files land inside the repo — `.gitignore` keeps them out of git.
 - **On WSL, `wallust` doesn't control the terminal's own background.** On
   Arch + foot, `foot-colors.ini` sets foot's background to the same
   wallust color tmux's status bar uses, so they always match. Under WSL
@@ -67,11 +82,20 @@ or distro:
   terminal background instead of painting a second, possibly-mismatched
   one on top of it. This is harmless on a real Linux/foot setup too,
   since `default` there already resolves to the same color wallust set.
-- **`waybar`'s CPU temperature sensor path is hardware-specific, not just
-  distro-specific.** `hwmon-path-abs` in
-  `waybar/.config/waybar/config.jsonc` is a PCI bus path for this
-  machine's AMD k10temp sensor. On different hardware, find the right one
-  with `ls /sys/class/hwmon/hwmon*/name` and update it.
+- **quickshell's temperature and GPU readings assume AMD hardware.**
+  `quickshell/.config/quickshell/scripts/system-stats.sh` looks up the
+  CPU sensor by hwmon name `k10temp` (label `Tctl`), the GPU sensor by
+  `amdgpu` (label `edge`), and GPU load via `gpu_busy_percent` under
+  `/sys/class/drm`. The lookup is by name, so `hwmonN` renumbering across
+  reboots is fine, but on Intel (`coretemp`) or NVIDIA these values come
+  back as `null`. Check `cat /sys/class/hwmon/hwmon*/name` and adjust the
+  `find_temp_file` calls in that script.
+- **`hyprland.lua`'s monitor block is for this machine's display.** The
+  `DP-3` rule pins 2560x1440@165 with `vrr = 1` and `bitdepth = 10` (needs
+  a 10-bit capable panel). Any other output falls through to the
+  catch-all rule (`output = ""`, preferred mode, auto position/scale), so
+  on new hardware check `hyprctl monitors` and adjust or drop the `DP-3`
+  block.
 - **`system/` is not stowed.** `greetd`'s config belongs in
   `/etc/greetd/config.toml`, a root-owned file outside `$HOME`, so it can't
   be symlinked with the rest — `install.sh` prints the `cp` command to run

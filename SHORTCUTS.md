@@ -1,8 +1,8 @@
 # Shortcuts-Übersicht
 
 Alle Tastenkürzel, die in diesem Repo konfiguriert sind. Bei Änderungen an
-`hypr/.config/hypr/hyprland.lua`, `tmux/.tmux.conf` oder `zsh/.zshrc` bitte
-hier mit nachziehen.
+`hypr/.config/hypr/hyprland.lua`, `tmux/.tmux.conf`, `zsh/.zshrc` oder den
+Keymaps unter `nvim/.config/nvim/lua/` bitte hier mit nachziehen.
 
 ## Hyprland
 
@@ -18,7 +18,8 @@ hier mit nachziehen.
 | `SUPER + R` | Launcher öffnen (`hyprlauncher`) |
 | `SUPER + P` | Pseudo-Tiling |
 | `SUPER + J` | Split umschalten (nur Dwindle-Layout) |
-| `SUPER + B` | Browser öffnen (`firefox`) |
+| `SUPER + B` | Browser öffnen (`zen`) |
+| `SUPER + F` | Vollbild (toggle) |
 | `SUPER + ←/→/↑/↓` | Fokus zwischen Fenstern bewegen |
 | `SUPER + 0–9` | Zu Workspace 0–9 wechseln |
 | `SUPER + SHIFT + 0–9` | Aktives Fenster zu Workspace 0–9 verschieben |
@@ -40,13 +41,19 @@ hier mit nachziehen.
 | `XF86AudioPrev` | Vorheriger Titel (`playerctl`) |
 | `XF86AudioPlay` / `XF86AudioPause` | Play/Pause (`playerctl`) |
 
-### Waybar (Klicks, kein Keyboard-Shortcut)
+### Quickshell-Leiste (Maus, keine globalen Shortcuts)
 
 | Aktion | Effekt |
 |---|---|
 | Klick auf Workspace-Zahl | Zu diesem Workspace wechseln |
-| Scroll hoch/runter über Workspaces | Workspace vor/zurück |
-| Klick auf Lautstärke-Icon | `pavucontrol` öffnen |
+| Scroll hoch/runter über Workspaces | Vorheriger/nächster Workspace auf diesem Monitor |
+| Klick auf Uhr | Kalender-Popup |
+| Klick auf Systemwerte (CPU, RAM, …) | System-Popup |
+| Klick auf Glocke / Lautstärke / Bluetooth / Netzwerk / Power | Jeweiliges Popup |
+| Klick auf freie Stelle der Leiste | Offenes Popup schließen |
+| `Esc` | Offenes Popup schließen |
+| `Enter` / `Esc` im WLAN-Passwortfeld | Verbinden / nur die Eingabe abbrechen |
+| Klick auf Benachrichtigung (Toast oder Zentrale) | Standardaktion der Benachrichtigung |
 
 ## tmux
 
@@ -86,3 +93,27 @@ Zusätzlich bindet `fzf` beim Sourcen seiner `key-bindings.zsh` (siehe
 | `Strg + R` | Fuzzy-Suche in der Shell-History |
 | `Strg + T` | Fuzzy-Datei-Auswahl, Pfad in die Kommandozeile einfügen |
 | `Alt + C` | Fuzzy-Verzeichniswechsel (`cd`) |
+
+## Neovim
+
+Leader ist `Leertaste`.
+
+| Shortcut | Modus | Aktion |
+|---|---|---|
+| `Leader` dann `p` `v` | Normal | Dateibrowser öffnen (netrw, `:Ex`) |
+| `Leader` dann `p` `f` | Normal | Telescope: Dateien suchen |
+| `Leader` dann `p` `s` | Normal | Telescope: Live-Grep im Projekt |
+| `Strg + P` | Normal | Telescope: Git-Dateien suchen (inkl. versteckter) |
+| `Esc` | Normal | Suchmarkierung ausblenden (`:nohlsearch`) |
+
+Die Autovervollständigung `blink.cmp` nutzt das `default`-Preset (siehe
+`keymap = { preset = 'default' }` in `lua/plugins/plugins.lua`):
+
+| Shortcut | Modus | Aktion |
+|---|---|---|
+| `Strg + Leertaste` | Insert | Menü öffnen, nochmal: Doku ein-/ausblenden |
+| `Strg + Y` | Insert | Vorschlag übernehmen |
+| `Strg + E` | Insert | Menü abbrechen |
+| `Strg + N` / `Strg + P`, `↓` / `↑` | Insert | Nächster/vorheriger Vorschlag |
+| `Strg + F` / `Strg + B` | Insert | Doku-Fenster runter/hoch scrollen |
+| `Tab` / `Shift + Tab` | Insert | Im Snippet zum nächsten/vorherigen Platzhalter |

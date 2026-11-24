@@ -1,0 +1,8 @@
+{
+  "bg": "#0c0c0c", "base": "#121212", "bar": "#161616", "raised": "#1f1f1f",
+  "surface": "#262626", "border": "#2e2e2e", "active": "#333333", "inactive": "#555555",
+  "muted": "#8c8c8c", "subtle": "#a6a6a6", "text": "#e6e6e6", "accent": "#8aadf4",
+  "onAccent": "#161616",
+  "ansi": ["#262626","#c62f37","#37be78","#e2e822","#396ec7","#b835bc","#3ba7cc","#a6a6a6",
+           "#555555","#e94a51","#45d38a","#f2f84a","#4e8ae9","#d26ad6","#49b7da","#e6e6e6"]
+}

@@ -38,10 +38,9 @@ Two profiles, decided by `STOW_CORE` vs `STOW_DESKTOP` at the top of the
 script:
 
 - **`STOW_CORE`** — works with no display/compositor (WSL, headless).
-  Currently `zsh tmux starship wallust`; add `nvim` here once its config
-  exists in this repo.
-- **`STOW_DESKTOP`** — needs Hyprland/a real desktop (`foot gtk hypr mako
-  waybar`). New desktop-only configs go here, not in core.
+  Currently `zsh tmux starship wallust theme nvim`.
+- **`STOW_DESKTOP`** — needs Hyprland/a real desktop (`foot gtk hypr
+  quickshell`). New desktop-only configs go here, not in core.
 
 When you touch `install.sh`, re-run the stub-command smoke test before
 calling it done: fake `sudo`/`pacman`/`apt-get`/`stow` on `PATH` that just
@@ -61,8 +60,9 @@ greetd note at the bottom of `install.sh`.
 ## Hardware-specific values
 
 Some config values are tied to *this machine*, not just this distro —
-e.g. `waybar/.config/waybar/config.jsonc`'s `hwmon-path-abs` is a PCI bus
-path for one machine's AMD k10temp sensor. If you add something similarly
+e.g. the `DP-3` monitor block in `hypr/.config/hypr/hyprland.lua`, or
+quickshell's `scripts/system-stats.sh` looking up AMD-only sensor names
+(`k10temp`, `amdgpu`). If you add something similarly
 machine-specific, flag it in the README's "Portability notes" section so
 it's not mistaken for a plain distro difference.
 
@@ -70,8 +70,9 @@ it's not mistaken for a plain distro difference.
 
 `SHORTCUTS.md` documents every keybinding actually configured in this
 repo. Any change to keybindings in `hypr/.config/hypr/hyprland.lua`,
-`tmux/.tmux.conf`, or the custom `bindkey` lines in `zsh/.zshrc` (and
-eventually an nvim config) must be reflected there in the same change —
+`tmux/.tmux.conf`, the custom `bindkey` lines in `zsh/.zshrc`, or the
+nvim keymaps (`vim.keymap.set` calls and the blink.cmp preset under
+`nvim/.config/nvim/lua/`) must be reflected there in the same change —
 don't leave it to a separate pass. Only document bindings this repo
 actually sets, not upstream defaults of the tool being configured.
 
