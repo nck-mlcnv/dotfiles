@@ -21,6 +21,21 @@ bindkey "^H"      backward-kill-word    # Ctrl+Backspace
 bindkey "^[[5~"   history-search-backward   # PgUp
 bindkey "^[[6~"   history-search-forward    # PgDn
 
+# Strg+V fügt die Wayland-Zwischenablage ein (statt quoted-insert). Nur der
+# zsh-Prompt ist betroffen, Neovim & Co. bekommen ^V weiterhin selbst. Ohne
+# Wayland-Sitzung (SSH, WSL ohne WSLg) bleibt es bei quoted-insert.
+if command -v wl-paste >/dev/null; then
+	clipboard-paste() {
+		if [[ -n $WAYLAND_DISPLAY ]]; then
+			LBUFFER+=$(wl-paste --no-newline --type text 2>/dev/null)
+		else
+			zle quoted-insert
+		fi
+	}
+	zle -N clipboard-paste
+	bindkey "^V" clipboard-paste
+fi
+
 autoload -Uz select-word-style
 select-word-style bash
 

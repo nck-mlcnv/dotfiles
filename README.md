@@ -50,6 +50,13 @@ or distro:
   since neither is in apt) and prints a manual-install list for the rest
   that's missing (lazygit, the whole Hyprland stack and quickshell on
   non-Arch systems, Nerd Fonts, etc).
+- **Ctrl+V paste in zsh needs Wayland + `wl-clipboard`.** The
+  `clipboard-paste` widget in `zsh/.zshrc` reads the clipboard with
+  `wl-paste` (installed with `--full`). It only binds when `wl-paste`
+  exists and only pastes when `$WAYLAND_DISPLAY` is set; otherwise (SSH,
+  WSL without WSLg, `--minimal`) Ctrl+V stays zsh's default
+  `quoted-insert`. Under WSL, Windows Terminal normally pastes on Ctrl+V
+  itself, so zsh never sees it there.
 - **The nvim config needs a recent Neovim and a build toolchain.**
   nvim-treesitter (main branch) requires Neovim >= 0.12, `tree-sitter-cli`
   >= 0.26.1 and a C compiler; telescope-fzf-native builds with `make`;

@@ -23,8 +23,8 @@ CORE_APT=(stow zsh tmux fzf zsh-autosuggestions zsh-syntax-highlighting jq ripgr
 
 # Hyprland desktop stack — needs a real display, skip these under WSL.
 STOW_DESKTOP=(foot gtk hypr quickshell)
-DESKTOP_PACMAN=(hyprland hyprpaper hypridle hyprlock quickshell udiskie btop easyeffects foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-applet greetd)
-DESKTOP_APT=(udiskie btop easyeffects foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-gnome greetd)
+DESKTOP_PACMAN=(hyprland hyprpaper hypridle hyprlock quickshell udiskie btop easyeffects foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-applet greetd wl-clipboard)
+DESKTOP_APT=(udiskie btop easyeffects foot playerctl pavucontrol blueman qt6ct papirus-icon-theme network-manager-gnome greetd wl-clipboard)
 
 PROFILE=""
 case "${1:-}" in
