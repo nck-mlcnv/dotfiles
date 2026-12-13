@@ -176,6 +176,8 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 2
 
+                    StayAwakeButton {}
+
                     BellButton {
                         open: root.activePopup === "notifications"
                         onClicked: root.togglePopup("notifications")

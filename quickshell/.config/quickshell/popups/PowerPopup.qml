@@ -106,6 +106,35 @@ BarPopup {
         visible: root.pendingCommand === ""
     }
 
+    RowLayout {
+        Layout.fillWidth: true
+        Layout.leftMargin: 10
+        Layout.rightMargin: 4
+        Layout.preferredHeight: 34
+        spacing: 10
+        visible: root.pendingCommand === ""
+
+        Icon {
+            name: "coffee"
+            color: StayAwake.active ? Theme.text : Theme.muted
+        }
+
+        ThemedText {
+            Layout.fillWidth: true
+            text: "Wach bleiben"
+            font.pixelSize: 12
+        }
+
+        PopupSwitch {
+            checked: StayAwake.active
+            onToggled: StayAwake.toggle()
+        }
+    }
+
+    PopupDivider {
+        visible: root.pendingCommand === ""
+    }
+
     ColumnLayout {
         Layout.fillWidth: true
         spacing: 2

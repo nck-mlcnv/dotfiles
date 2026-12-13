@@ -16,6 +16,7 @@ Keymaps unter `nvim/.config/nvim/lua/` bitte hier mit nachziehen.
 | `SUPER + E` | Dateimanager öffnen (`thunar`) |
 | `SUPER + V` | Fenster floaten (toggle) |
 | `SUPER + R` | Launcher öffnen (`hyprlauncher`) |
+| `SUPER + I` | „Wach bleiben“: automatischen Ruhezustand aus-/einschalten, mit Meldung. Solange er aus ist, zeigt die Leiste eine Kaffeetasse. Der Bildschirm geht weiterhin nach 10 min aus. Nach einem Neustart wieder normal |
 | `SUPER + P` | Optionale Bildschirme ab-/anschalten, mit Meldung in der Leiste. Nur auf Rechnern mit `optional = true` in `monitors/<hostname>.lua` (auf `arch-desktop`: der LG). Zustand bleibt über Reloads und Neustarts erhalten |
 | `SUPER + SHIFT + P` | Pseudo-Tiling |
 | `SUPER + J` | Split umschalten (nur Dwindle-Layout) |
@@ -51,6 +52,8 @@ Keymaps unter `nvim/.config/nvim/lua/` bitte hier mit nachziehen.
 | Klick auf Uhr | Kalender-Popup |
 | Klick auf Systemwerte (CPU, RAM, …) | System-Popup |
 | Klick auf Glocke / Lautstärke / Bluetooth / Netzwerk / Power | Jeweiliges Popup |
+| Klick auf Kaffeetasse (nur bei „Wach bleiben“ sichtbar) | Automatischen Ruhezustand wieder einschalten |
+| Schalter „Wach bleiben“ im Power-Popup | Automatischen Ruhezustand aus-/einschalten |
 | Klick auf freie Stelle der Leiste | Offenes Popup schließen |
 | `Esc` | Offenes Popup schließen |
 | `Enter` / `Esc` im WLAN-Passwortfeld | Verbinden / nur die Eingabe abbrechen |
